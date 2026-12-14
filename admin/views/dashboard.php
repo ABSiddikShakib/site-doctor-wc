@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="sdwc-score-card">
 		<?php if ( null !== $score ) : ?>
-			<div class="sdwc-score" aria-label="<?php echo esc_attr( sprintf( __( 'Health score %d out of 100', 'site-doctor-wc' ), $score ) ); ?>"><?php echo (int) $score; ?><span>/100</span></div>
+			<div class="sdwc-score" aria-label="<?php /* translators: %d: health score. */ echo esc_attr( sprintf( __( 'Health score %d out of 100', 'site-doctor-wc' ), $score ) ); ?>"><?php echo (int) $score; ?><span>/100</span></div>
 			<p>
 				<?php
 				if ( $score >= 90 ) {
@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<li><span class="sdwc-sev sdwc-sev-low"><?php esc_html_e( 'Low', 'site-doctor-wc' ); ?></span> <?php echo (int) $scan['low_count']; ?></li>
 				<li><span class="sdwc-sev sdwc-sev-info"><?php esc_html_e( 'Info', 'site-doctor-wc' ); ?></span> <?php echo (int) $scan['info_count']; ?></li>
 			</ul>
-			<p><?php printf( esc_html__( 'Last scan: %s', 'site-doctor-wc' ), esc_html( $scan['finished_at'] ? $scan['finished_at'] : $scan['started_at'] ) ); ?></p>
+			<p><?php /* translators: %s: date/time. */ printf( esc_html__( 'Last scan: %s', 'site-doctor-wc' ), esc_html( $scan['finished_at'] ? $scan['finished_at'] : $scan['started_at'] ) ); ?></p>
 		<?php else : ?>
 			<p><?php esc_html_e( 'No scan has run yet. Run your first scan below.', 'site-doctor-wc' ); ?></p>
 		<?php endif; ?>

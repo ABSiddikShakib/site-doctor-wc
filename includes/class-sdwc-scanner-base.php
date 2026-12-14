@@ -60,14 +60,14 @@ abstract class SDWC_Scanner_Base implements SDWC_Scanner_Interface {
 		if ( false === $size || 0 === $size ) {
 			return '';
 		}
-		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_fopen
+		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( false === $handle ) {
 			return '';
 		}
 		$start = $size > $max_bytes ? $size - $max_bytes : 0;
 		fseek( $handle, $start );
 		$contents = stream_get_contents( $handle );
-		fclose( $handle );
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Streaming read of a log/template header; WP_Filesystem would load the whole file.
 		return false === $contents ? '' : $contents;
 	}
 

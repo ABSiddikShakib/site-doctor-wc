@@ -131,7 +131,7 @@ class SDWC_CLI {
 			WP_CLI::error( __( 'Provide an issue id. Usage: wp sdwc fix <issue-id>', 'site-doctor-wc' ) );
 		}
 		$issue_id = sanitize_text_field( $args[0] );
-		$row      = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_ISSUES . ' WHERE issue_id = %s ORDER BY id DESC LIMIT 1', $issue_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row      = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_ISSUES . ' WHERE issue_id = %s ORDER BY id DESC LIMIT 1', $issue_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		if ( ! $row ) {
 			WP_CLI::error( __( 'Issue not found.', 'site-doctor-wc' ) );
 		}

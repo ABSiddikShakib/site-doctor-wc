@@ -24,12 +24,15 @@ class SDWC_Scanner_Rest_Cron extends SDWC_Scanner_Base {
 		// REST root.
 		$response = wp_remote_get( rest_url( '/' ), array( 'timeout' => 10, 'sslverify' => false ) );
 		if ( is_wp_error( $response ) ) {
+			/* translators: %s: value. */
 			$issues[] = $this->issue( 'high', __( 'REST API loopback failed', 'site-doctor-wc' ), sprintf( __( 'The site could not reach its own REST API: %s', 'site-doctor-wc' ), $response->get_error_message() ), array( 'evidence' => 'rest_url error: ' . $response->get_error_message(), 'fix_key' => 'rest_api_401_403' ) );
 		} else {
 			$code = (int) wp_remote_retrieve_response_code( $response );
 			if ( 401 === $code || 403 === $code ) {
+				/* translators: %d: value. */
 				$issues[] = $this->issue( 'high', sprintf( __( 'REST API returns HTTP %d', 'site-doctor-wc' ), $code ), __( 'The block editor, WooCommerce blocks and apps need the REST API. A 401/403 usually means a security plugin or host firewall is blocking wp-json.', 'site-doctor-wc' ), array( 'evidence' => rest_url( '/' ) . ' -> ' . $code, 'fix_key' => 'rest_api_401_403' ) );
 			} elseif ( $code >= 400 ) {
+				/* translators: %d: HTTP status code. */
 				$issues[] = $this->issue( 'medium', sprintf( __( 'REST API returns HTTP %d', 'site-doctor-wc' ), $code ), __( 'The REST API root did not return a successful response.', 'site-doctor-wc' ), array( 'evidence' => rest_url( '/' ) . ' -> ' . $code ) );
 			}
 		}
@@ -45,6 +48,7 @@ class SDWC_Scanner_Rest_Cron extends SDWC_Scanner_Base {
 				}
 			}
 			if ( $missed > 5 ) {
+				/* translators: %d: value. */
 				$issues[] = $this->issue( 'medium', sprintf( __( '%d missed cron event(s)', 'site-doctor-wc' ), $missed ), __( 'Cron events are overdue by more than an hour — WP-Cron may not be firing.', 'site-doctor-wc' ), array( 'evidence' => 'missed_cron=' . $missed, 'fix_key' => 'wp_cron_broken' ) );
 			}
 		}

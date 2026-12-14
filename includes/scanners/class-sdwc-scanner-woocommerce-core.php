@@ -35,6 +35,7 @@ class SDWC_Scanner_WooCommerce_Core extends SDWC_Scanner_Base {
 		foreach ( $pages as $key => $label ) {
 			$page_id = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( $key ) : 0;
 			if ( $page_id <= 0 || 'publish' !== get_post_status( $page_id ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'high', sprintf( __( 'WooCommerce %s page is missing or unpublished', 'site-doctor-wc' ), $label ), __( 'WooCommerce needs this page assigned and published.', 'site-doctor-wc' ), array( 'evidence' => 'wc page: ' . $key . ' id=' . $page_id, 'fix_key' => 'missing_woo_pages', 'auto_fixable' => true, 'fix_callback' => 'create_woo_pages' ) );
 			}
 		}
@@ -56,7 +57,8 @@ class SDWC_Scanner_WooCommerce_Core extends SDWC_Scanner_Base {
 					$theme_version = $this->template_version( $file->getPathname() );
 					$core_version  = $this->template_version( $core_file );
 					if ( $theme_version && $core_version && version_compare( $theme_version, $core_version, '<' ) ) {
-						$issues[] = $this->issue( 'medium', sprintf( __( 'Outdated WooCommerce template: %s', 'site-doctor-wc' ), $relative ), sprintf( __( 'Theme override is version %s; WooCommerce ships %s.', 'site-doctor-wc' ), $theme_version, $core_version ), array( 'evidence' => $relative . ' theme=' . $theme_version . ' core=' . $core_version, 'fix_key' => 'outdated_wc_templates' ) );
+						/* translators: %s: value. */
+						$issues[] = $this->issue( 'medium', sprintf( __( 'Outdated WooCommerce template: %s', 'site-doctor-wc' ), $relative ), sprintf( __( 'Theme override is version %1$s; WooCommerce ships %2$s.', 'site-doctor-wc' ), $theme_version, $core_version ), array( 'evidence' => $relative . ' theme=' . $theme_version . ' core=' . $core_version, 'fix_key' => 'outdated_wc_templates' ) );
 					}
 				}
 			}
@@ -105,6 +107,7 @@ class SDWC_Scanner_WooCommerce_Core extends SDWC_Scanner_Base {
 			foreach ( (array) $zones as $zone ) {
 				$methods = isset( $zone['shipping_methods'] ) ? $zone['shipping_methods'] : array();
 				if ( empty( $methods ) ) {
+					/* translators: %s: value. */
 					$issues[] = $this->issue( 'medium', sprintf( __( 'Shipping zone “%s” has no methods', 'site-doctor-wc' ), $zone['zone_name'] ), __( 'Customers in this zone will see “No shipping options available”.', 'site-doctor-wc' ), array( 'evidence' => 'zone: ' . $zone['zone_name'], 'fix_key' => 'no_shipping_options' ) );
 				}
 			}
@@ -132,12 +135,12 @@ class SDWC_Scanner_WooCommerce_Core extends SDWC_Scanner_Base {
 			return $m[1];
 		}
 		// read_tail reads the end; the header is at the top, so read the head.
-		$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_fopen
+		$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( false === $handle ) {
 			return '';
 		}
-		$head = fread( $handle, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_fread
-		fclose( $handle );
+		$head = fread( $handle, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Streaming read of a log/template header; WP_Filesystem would load the whole file.
 		if ( preg_match( '/@version\s+([0-9.]+)/', $head, $m ) ) {
 			return $m[1];
 		}

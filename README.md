@@ -2,7 +2,7 @@
 
 A WordPress & WooCommerce bug scanner that finds errors, conflicts, security risks and performance issues — and gives plain-language, step-by-step fixes for each one.
 
-**Version:** 1.1.0 · **License:** GPLv2 or later · **Requires:** WordPress 6.2+, PHP 7.4+ (WooCommerce 8.0+ if WooCommerce is used)
+**Version:** 1.1.1 · **License:** GPLv2 or later · **Requires:** WordPress 6.2+, PHP 7.4+ (WooCommerce 8.0+ if WooCommerce is used)
 
 A scan is read-only. Nothing on your site changes unless you click an explicit one-click fix.
 

@@ -3,7 +3,7 @@
  * Plugin Name:       WPSite Doctor
  * Plugin URI:        https://github.com/ABSiddikShakib/site-doctor-wc
  * Description:       Scans a WordPress + WooCommerce site for bugs, errors, conflicts, security risks and performance problems — and gives clear, step-by-step fixes for each one.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            ABSiddikShakib
@@ -13,7 +13,7 @@
  * Text Domain:       site-doctor-wc
  * Domain Path:       /languages
  * WC requires at least: 8.0
- * WC tested up to:   9.8
+ * WC tested up to:   11.3
  *
  * @package Site_Doctor_WC
  */
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SDWC_VERSION', '1.1.0' );
+define( 'SDWC_VERSION', '1.1.1' );
 define( 'SDWC_PLUGIN_FILE', __FILE__ );
 define( 'SDWC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SDWC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

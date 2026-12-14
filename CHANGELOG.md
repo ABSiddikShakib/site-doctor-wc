@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-14
+- Plugin Check cleanup: fixed 95 of 97 errors (translators comments, ordered placeholders, correct PHPCS ignore codes for custom-table queries and streaming log reads, wp_strip_all_tags()/wp_is_writable()). Remaining 2 errors are dev files in the repo (.editorconfig, phpunit.xml.dist), excluded from the release zip.
+- Tested-up-to headers updated from the live test: WordPress 7.2, WooCommerce 11.3. Readme tags trimmed to 5, short description shortened.
+- No behaviour change.
+
 ## 1.1.0 — 2026-12-14
 - Scheduled email digest: after a scheduled scan, email a plain-text summary with health score (and change vs the previous scan), issue counts by severity, new/resolved/recurring issues and the top 10 issues. Issue evidence is never included.
 - Digest modes in Settings: only when critical issues are found (default, same trigger as 1.0.0), after every scheduled scan, or only when issues change. Recipient falls back to the site admin email; "Send test digest" button and last-digest status added to Settings.

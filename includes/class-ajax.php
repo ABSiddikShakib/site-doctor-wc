@@ -121,6 +121,7 @@ class SDWC_Ajax {
 		$to   = get_option( 'admin_email' );
 		$sent = wp_mail( $to, __( 'WPSite Doctor test email', 'site-doctor-wc' ), __( 'If you received this, wp_mail() works on your site.', 'site-doctor-wc' ) );
 		if ( $sent ) {
+			/* translators: %s: value. */
 			wp_send_json_success( array( 'message' => sprintf( __( 'Test email sent to %s.', 'site-doctor-wc' ), $to ) ) );
 		}
 		wp_send_json_error( array( 'message' => __( 'wp_mail() failed. Configure an SMTP plugin.', 'site-doctor-wc' ) ), 500 );
@@ -142,8 +143,8 @@ class SDWC_Ajax {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'site-doctor-wc' ) ), 403 );
 		}
 		$path = WP_CONTENT_DIR . '/debug.log';
-		if ( file_exists( $path ) && is_writable( $path ) ) {
-			file_put_contents( $path, '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_write_file_put_contents
+		if ( file_exists( $path ) && wp_is_writable( $path ) ) {
+			file_put_contents( $path, '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_write_file_put_contents, PluginCheck.CodeAnalysis.WriteFile.PluginDirectoryWrite -- Truncates wp-content/debug.log at the admin's explicit click; not plugin-folder data.
 			wp_send_json_success( array( 'message' => __( 'debug.log cleared.', 'site-doctor-wc' ) ) );
 		}
 		wp_send_json_error( array( 'message' => __( 'debug.log could not be cleared (missing or not writable).', 'site-doctor-wc' ) ), 400 );
@@ -159,7 +160,7 @@ class SDWC_Ajax {
 		}
 		$issue_id = isset( $_POST['issue_id'] ) ? sanitize_text_field( wp_unslash( $_POST['issue_id'] ) ) : '';
 		global $wpdb;
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_ISSUES . ' WHERE issue_id = %s ORDER BY id DESC LIMIT 1', $issue_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_ISSUES . ' WHERE issue_id = %s ORDER BY id DESC LIMIT 1', $issue_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		if ( ! $row ) {
 			wp_send_json_error( array( 'message' => __( 'Issue not found.', 'site-doctor-wc' ) ), 404 );
 		}

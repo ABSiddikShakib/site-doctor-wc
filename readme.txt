@@ -1,14 +1,14 @@
 === WPSite Doctor ===
 Contributors: ABSiddikShakib
-Tags: woocommerce, diagnostics, debugging, security, performance, error log
+Tags: woocommerce, diagnostics, debugging, security, performance
 Requires at least: 6.2
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Scans your WordPress + WooCommerce site for bugs, errors, conflicts, security risks and performance problems — and gives clear, step-by-step fixes for each one.
+Scans WordPress + WooCommerce for bugs, conflicts, security and performance problems, with clear step-by-step fixes for each.
 
 == Description ==
 
@@ -65,6 +65,9 @@ No, by default. The plugin makes no external requests. The only outbound calls a
 In two custom tables, `{prefix}sdwc_issues` and `{prefix}sdwc_scans`. They are removed on uninstall only if you enable "Delete all data on uninstall" in Settings.
 
 == Changelog ==
+
+= 1.1.1 =
+* Plugin Check cleanup (translators comments, ordered placeholders, WordPress function alternatives), tested-up-to updated to WordPress 7.2 / WooCommerce 11.3. No behaviour change.
 
 = 1.1.0 =
 * Scheduled email digest: health score, per-severity counts, new/resolved/recurring issues and top issues by email after scheduled scans (critical-only, every scan, or on-change modes; evidence never included). Test-digest button and last-digest status in Settings. Fixed scan rescheduling when the schedule setting changes.

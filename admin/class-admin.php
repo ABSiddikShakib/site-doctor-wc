@@ -92,6 +92,7 @@ class SDWC_Admin {
 			array(
 				'id'    => 'sdwc-admin-bar',
 				'title' => $count > 0
+					/* translators: %d: value. */
 					? sprintf( /* translators: %d: critical count. */ __( 'Site Doctor: %d critical', 'site-doctor-wc' ), $count )
 					: __( 'Site Doctor: OK', 'site-doctor-wc' ),
 				'href'  => admin_url( 'admin.php?page=site-doctor-wc' ),
@@ -241,7 +242,7 @@ class SDWC_Admin {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'site-doctor-wc' ) );
 		}
 		global $wpdb;
-		$scans = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_SCANS . ' ORDER BY id DESC LIMIT 20', ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$scans = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_SCANS . ' ORDER BY id DESC LIMIT 20', ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$compare = SDWC_Scan_Engine::instance()->compare_latest_scans();
 		include SDWC_PLUGIN_DIR . 'admin/views/history.php';
 	}

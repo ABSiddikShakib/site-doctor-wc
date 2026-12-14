@@ -13,9 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<h1><?php esc_html_e( 'Scan History', 'site-doctor-wc' ); ?></h1>
 	<?php if ( count( $scans ) >= 2 ) : ?>
 		<p>
-			<?php printf( esc_html__( 'New since last scan: %d', 'site-doctor-wc' ), count( $compare['new'] ) ); ?> ·
-			<?php printf( esc_html__( 'Resolved: %d', 'site-doctor-wc' ), count( $compare['resolved'] ) ); ?> ·
-			<?php printf( esc_html__( 'Recurring: %d', 'site-doctor-wc' ), count( $compare['recurring'] ) ); ?>
+			<?php /* translators: %d: number of new issues. */ printf( esc_html__( 'New since last scan: %d', 'site-doctor-wc' ), count( $compare['new'] ) ); ?> ·
+			<?php /* translators: %d: number of resolved issues. */ printf( esc_html__( 'Resolved: %d', 'site-doctor-wc' ), count( $compare['resolved'] ) ); ?> ·
+			<?php /* translators: %d: number of recurring issues. */ printf( esc_html__( 'Recurring: %d', 'site-doctor-wc' ), count( $compare['recurring'] ) ); ?>
 		</p>
 	<?php endif; ?>
 	<table class="widefat striped">

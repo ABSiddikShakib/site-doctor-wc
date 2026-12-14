@@ -47,7 +47,8 @@ class SDWC_Scanner_Emails_Smtp extends SDWC_Scanner_Base {
 		if ( false !== strpos( $from, '@' ) ) {
 			$domain = substr( strrchr( $from, '@' ), 1 );
 			if ( $domain && $domain !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
-				$issues[] = $this->issue( 'low', __( 'Email “from” address uses a different domain', 'site-doctor-wc' ), sprintf( __( 'WooCommerce emails are sent from %s, but the site is %s. Mismatched sender domains hurt deliverability and SPF checks.', 'site-doctor-wc' ), $from, wp_parse_url( home_url(), PHP_URL_HOST ) ), array( 'evidence' => 'from=' . $from ) );
+				/* translators: %1$s: value, %2$s: value. */
+				$issues[] = $this->issue( 'low', __( 'Email “from” address uses a different domain', 'site-doctor-wc' ), sprintf( __( 'WooCommerce emails are sent from %1$s, but the site is %2$s. Mismatched sender domains hurt deliverability and SPF checks.', 'site-doctor-wc' ), $from, wp_parse_url( home_url(), PHP_URL_HOST ) ), array( 'evidence' => 'from=' . $from ) );
 			}
 		}
 		// SPF/DKIM/DMARC hints: check DNS TXT records when possible (non-fatal).
@@ -79,7 +80,8 @@ class SDWC_Scanner_Emails_Smtp extends SDWC_Scanner_Base {
 					$theme_v = $this->template_version( $file );
 					$core_v  = $this->template_version( $core_file );
 					if ( $theme_v && $core_v && version_compare( $theme_v, $core_v, '<' ) ) {
-						$issues[] = $this->issue( 'low', sprintf( __( 'Outdated email template override: %s', 'site-doctor-wc' ), basename( $file ) ), sprintf( __( 'Theme override is version %s; WooCommerce ships %s.', 'site-doctor-wc' ), $theme_v, $core_v ), array( 'evidence' => basename( $file ) . ' theme=' . $theme_v . ' core=' . $core_v, 'fix_key' => 'outdated_wc_templates' ) );
+						/* translators: %s: value. */
+						$issues[] = $this->issue( 'low', sprintf( __( 'Outdated email template override: %s', 'site-doctor-wc' ), basename( $file ) ), sprintf( __( 'Theme override is version %1$s; WooCommerce ships %2$s.', 'site-doctor-wc' ), $theme_v, $core_v ), array( 'evidence' => basename( $file ) . ' theme=' . $theme_v . ' core=' . $core_v, 'fix_key' => 'outdated_wc_templates' ) );
 					}
 				}
 			}
@@ -96,12 +98,12 @@ class SDWC_Scanner_Emails_Smtp extends SDWC_Scanner_Base {
 	 * @return string
 	 */
 	private function template_version( $file ) {
-		$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_fopen
+		$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( false === $handle ) {
 			return '';
 		}
-		$head = fread( $handle, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_fread
-		fclose( $handle );
+		$head = fread( $handle, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Streaming read of a log/template header; WP_Filesystem would load the whole file.
 		if ( preg_match( '/@version\s+([0-9.]+)/', $head, $m ) ) {
 			return $m[1];
 		}

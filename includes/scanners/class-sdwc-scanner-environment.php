@@ -24,8 +24,10 @@ class SDWC_Scanner_Environment extends SDWC_Scanner_Base {
 		// PHP version / EOL.
 		$php = PHP_VERSION;
 		if ( version_compare( $php, '7.4', '<' ) ) {
+			/* translators: %s: value. */
 			$issues[] = $this->issue( 'critical', sprintf( __( 'PHP %s is below the minimum (7.4)', 'site-doctor-wc' ), $php ), __( 'This PHP version is unsupported and may not run modern plugins.', 'site-doctor-wc' ), array( 'evidence' => 'PHP ' . $php, 'fix_key' => 'php_version_eol' ) );
 		} elseif ( version_compare( $php, '8.0', '<' ) ) {
+			/* translators: %s: PHP version. */
 			$issues[] = $this->issue( 'high', sprintf( __( 'PHP %s is end-of-life', 'site-doctor-wc' ), $php ), __( 'PHP 7.4 receives no security fixes. Upgrade to PHP 8.1 or newer.', 'site-doctor-wc' ), array( 'evidence' => 'PHP ' . $php, 'fix_key' => 'php_version_eol' ) );
 		}
 		// Extensions.
@@ -33,35 +35,42 @@ class SDWC_Scanner_Environment extends SDWC_Scanner_Base {
 		$optional = array( 'imagick' );
 		foreach ( $required as $ext ) {
 			if ( ! extension_loaded( $ext ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'high', sprintf( __( 'Missing PHP extension: %s', 'site-doctor-wc' ), $ext ), __( 'WordPress or WooCommerce needs this extension. Some features will fail without it.', 'site-doctor-wc' ), array( 'evidence' => 'extension: ' . $ext ) );
 			}
 		}
 		foreach ( $optional as $ext ) {
 			if ( ! extension_loaded( $ext ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'low', sprintf( __( 'Optional PHP extension missing: %s', 'site-doctor-wc' ), $ext ), __( 'Image handling falls back to GD. Installing imagick improves image quality and PDF thumbnails.', 'site-doctor-wc' ), array( 'evidence' => 'extension: ' . $ext ) );
 			}
 		}
 		// Limits.
 		$memory = sdwc_shorthand_to_bytes( ini_get( 'memory_limit' ) );
 		if ( $memory > 0 && $memory < 256 * 1024 * 1024 ) {
+			/* translators: %s: value. */
 			$issues[] = $this->issue( 'medium', __( 'PHP memory_limit is low', 'site-doctor-wc' ), sprintf( __( 'memory_limit is %s. WooCommerce stores should use at least 256M (512M recommended).', 'site-doctor-wc' ), ini_get( 'memory_limit' ) ), array( 'evidence' => 'memory_limit=' . ini_get( 'memory_limit' ), 'fix_key' => 'php_memory_exhausted', 'auto_fixable' => true, 'fix_callback' => 'raise_memory_limit' ) );
 		}
 		$max_time = (int) ini_get( 'max_execution_time' );
 		if ( $max_time > 0 && $max_time < 60 ) {
+			/* translators: %d: value. */
 			$issues[] = $this->issue( 'low', __( 'max_execution_time is low', 'site-doctor-wc' ), sprintf( __( 'max_execution_time is %d seconds. Imports and exports may time out.', 'site-doctor-wc' ), $max_time ), array( 'evidence' => 'max_execution_time=' . $max_time, 'fix_key' => 'max_execution_time' ) );
 		}
 		$upload = sdwc_shorthand_to_bytes( ini_get( 'upload_max_filesize' ) );
 		if ( $upload > 0 && $upload < 8 * 1024 * 1024 ) {
+			/* translators: %s: value. */
 			$issues[] = $this->issue( 'low', __( 'upload_max_filesize is small', 'site-doctor-wc' ), sprintf( __( 'upload_max_filesize is %s. Large product images or imports may fail to upload.', 'site-doctor-wc' ), ini_get( 'upload_max_filesize' ) ), array( 'evidence' => 'upload_max_filesize=' . ini_get( 'upload_max_filesize' ) ) );
 		}
 		$max_input = (int) ini_get( 'max_input_vars' );
 		if ( $max_input > 0 && $max_input < 1000 ) {
+			/* translators: %d: value. */
 			$issues[] = $this->issue( 'medium', __( 'max_input_vars is low', 'site-doctor-wc' ), sprintf( __( 'max_input_vars is %d. Saving products with many variations can silently lose data.', 'site-doctor-wc' ), $max_input ), array( 'evidence' => 'max_input_vars=' . $max_input ) );
 		}
 		// MySQL version.
 		global $wpdb;
 		$db_version = $wpdb->db_version();
 		if ( $db_version && version_compare( $db_version, '5.7', '<' ) && false === stripos( (string) $wpdb->db_server_info(), 'MariaDB' ) ) {
+			/* translators: %s: value. */
 			$issues[] = $this->issue( 'medium', sprintf( __( 'MySQL %s is old', 'site-doctor-wc' ), $db_version ), __( 'Old MySQL versions miss performance and security improvements.', 'site-doctor-wc' ), array( 'evidence' => 'MySQL ' . $db_version ) );
 		}
 		// HTTPS.

@@ -26,6 +26,7 @@ class SDWC_Scanner_Security extends SDWC_Scanner_Base {
 		$root = ABSPATH;
 		foreach ( array( 'wp-config.php.bak', 'wp-config.php.old', 'wp-config.php.txt', 'wp-config.php~', '.env', 'wp-config.bak' ) as $suspect ) {
 			if ( file_exists( $root . $suspect ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'critical', sprintf( __( 'Exposed backup file: %s', 'site-doctor-wc' ), $suspect ), __( 'A backup copy of a sensitive file sits in the web root and may be publicly downloadable.', 'site-doctor-wc' ), array( 'evidence' => $suspect, 'fix_key' => 'exposed_wp_config_backup' ) );
 			}
 		}
@@ -73,6 +74,7 @@ class SDWC_Scanner_Security extends SDWC_Scanner_Base {
 				}
 			}
 			if ( ! empty( $missing ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'low', __( 'Missing security headers', 'site-doctor-wc' ), sprintf( __( 'Missing headers: %s.', 'site-doctor-wc' ), implode( ', ', $missing ) ), array( 'evidence' => 'missing: ' . implode( ', ', $missing ), 'fix_key' => 'missing_security_headers' ) );
 			}
 		}

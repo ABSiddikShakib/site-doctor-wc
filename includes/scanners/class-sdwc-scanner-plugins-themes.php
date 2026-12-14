@@ -36,10 +36,12 @@ class SDWC_Scanner_Plugins_Themes extends SDWC_Scanner_Base {
 			// Abandoned: no update info and very old version date is unreliable; use
 			// the plugin's "last updated" from the update API when available.
 			if ( ! empty( $data['Version'] ) && version_compare( $data['Version'], '1.0', '<' ) ) {
-				$issues[] = $this->issue( 'low', sprintf( __( 'Plugin “%s” is on version %s', 'site-doctor-wc' ), $data['Name'], $data['Version'] ), __( 'Very early versions often lack fixes. Check for an update.', 'site-doctor-wc' ), array( 'affected_component' => 'plugin:' . $slug ) );
+				/* translators: %1$s: value, %2$s: value. */
+				$issues[] = $this->issue( 'low', sprintf( __( 'Plugin “%1$s” is on version %2$s', 'site-doctor-wc' ), $data['Name'], $data['Version'] ), __( 'Very early versions often lack fixes. Check for an update.', 'site-doctor-wc' ), array( 'affected_component' => 'plugin:' . $slug ) );
 			}
 		}
 		if ( $inactive > 10 ) {
+			/* translators: %d: value. */
 			$issues[] = $this->issue( 'low', sprintf( __( '%d inactive plugins installed', 'site-doctor-wc' ), $inactive ), __( 'Inactive plugins do not run, but they are still code on the server that must be kept updated.', 'site-doctor-wc' ), array( 'evidence' => 'inactive=' . $inactive, 'fix_key' => 'inactive_plugin_bloat' ) );
 		}
 		// Updates available.
@@ -51,6 +53,7 @@ class SDWC_Scanner_Plugins_Themes extends SDWC_Scanner_Base {
 				foreach ( (array) $updates->response as $file => $info ) {
 					$names[] = isset( $all_plugins[ $file ]['Name'] ) ? $all_plugins[ $file ]['Name'] : $file;
 				}
+				/* translators: %d: value. */
 				$issues[] = $this->issue( 'high', sprintf( __( '%d plugin update(s) available', 'site-doctor-wc' ), $count ), __( 'Outdated plugins miss security patches and can conflict with newer core/WooCommerce versions.', 'site-doctor-wc' ), array( 'evidence' => implode( ', ', array_slice( $names, 0, 10 ) ), 'fix_key' => 'outdated_plugins' ) );
 			}
 			$theme_updates = get_site_transient( 'update_themes' );
@@ -72,6 +75,7 @@ class SDWC_Scanner_Plugins_Themes extends SDWC_Scanner_Base {
 		foreach ( $all_plugins as $file => $data ) {
 			$path = WP_PLUGIN_DIR . '/' . $file;
 			if ( file_exists( $path ) && filemtime( $path ) < strtotime( '-3 years' ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'medium', sprintf( __( 'Plugin “%s” has not been modified in 3+ years', 'site-doctor-wc' ), $data['Name'] ), __( 'It may be abandoned. Verify on wordpress.org that it is still maintained, and look for a maintained alternative.', 'site-doctor-wc' ), array( 'affected_component' => 'plugin:' . explode( '/', $file )[0], 'fix_key' => 'abandoned_plugin' ) );
 				break;
 			}

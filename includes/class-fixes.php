@@ -99,14 +99,15 @@ class SDWC_Fixes {
 		global $wpdb;
 		switch ( $callback ) {
 			case 'delete_expired_transients':
-				$deleted = $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_timeout_%' AND option_value < UNIX_TIMESTAMP()" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$deleted = $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_timeout_%' AND option_value < UNIX_TIMESTAMP()" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				/* translators: %d: value. */
 				return array( 'success' => true, 'message' => sprintf( __( 'Deleted %d expired transient(s).', 'site-doctor-wc' ), (int) $deleted ), 'undo' => __( 'Transients regenerate automatically; no undo needed.', 'site-doctor-wc' ) );
 			case 'flush_permalinks':
 				flush_rewrite_rules();
 				return array( 'success' => true, 'message' => __( 'Permalink rules flushed.', 'site-doctor-wc' ), 'undo' => __( 'Re-flushing restores the previous rules.', 'site-doctor-wc' ) );
 			case 'clear_woo_sessions':
 				if ( function_exists( 'WC' ) ) {
-					$wpdb->query( "DELETE FROM {$wpdb->prefix}woocommerce_sessions" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$wpdb->query( "DELETE FROM {$wpdb->prefix}woocommerce_sessions" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 					return array( 'success' => true, 'message' => __( 'WooCommerce sessions cleared. Customers will need to sign in / re-add items to the cart.', 'site-doctor-wc' ), 'undo' => __( 'Sessions cannot be restored; customers simply start a new session.', 'site-doctor-wc' ) );
 				}
 				return array( 'success' => false, 'message' => __( 'WooCommerce is not active.', 'site-doctor-wc' ) );
@@ -124,12 +125,13 @@ class SDWC_Fixes {
 						}
 					}
 				}
+				/* translators: %s: value. */
 				return array( 'success' => true, 'message' => empty( $created ) ? __( 'All WooCommerce pages already exist.', 'site-doctor-wc' ) : sprintf( __( 'Created page(s): %s.', 'site-doctor-wc' ), implode( ', ', $created ) ), 'undo' => __( 'Restore the previous page IDs from the restore point (Site Doctor > Settings > Fix log).', 'site-doctor-wc' ) );
 			case 'raise_memory_limit':
 				// Explicit, confirmed flow only: back up wp-config.php, then insert
 				// the constant before "That's all, stop editing!".
 				$config = ABSPATH . 'wp-config.php';
-				if ( ! is_writable( $config ) ) {
+				if ( ! wp_is_writable( $config ) ) {
 					return array( 'success' => false, 'message' => __( 'wp-config.php is not writable. Add the constant manually: define( \'WP_MEMORY_LIMIT\', \'512M\' );', 'site-doctor-wc' ) );
 				}
 				$contents = file_get_contents( $config ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -152,6 +154,7 @@ class SDWC_Fixes {
 				if ( false === $written ) {
 					return array( 'success' => false, 'message' => __( 'Could not write wp-config.php. A backup was made; restore it if needed.', 'site-doctor-wc' ) );
 				}
+				/* translators: %s: value. */
 				return array( 'success' => true, 'message' => sprintf( __( 'WP_MEMORY_LIMIT set to 512M. Backup saved as %s.', 'site-doctor-wc' ), basename( $backup ) ), 'undo' => sprintf( __( 'Restore the backup file %s over wp-config.php.', 'site-doctor-wc' ), basename( $backup ) ) );
 		}
 		return array( 'success' => false, 'message' => __( 'Unknown fix.', 'site-doctor-wc' ) );

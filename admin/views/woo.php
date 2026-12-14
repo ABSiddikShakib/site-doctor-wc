@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( ! sdwc_woocommerce_active() ) : ?>
 		<div class="notice notice-warning"><p><?php esc_html_e( 'WooCommerce is not active. WooCommerce modules are disabled until it is installed and activated.', 'site-doctor-wc' ); ?></p></div>
 	<?php else : ?>
-		<p><?php printf( esc_html__( 'WooCommerce %s is active.', 'site-doctor-wc' ), esc_html( defined( 'WC_VERSION' ) ? WC_VERSION : '' ) ); ?></p>
+		<p><?php /* translators: %s: WooCommerce version. */ printf( esc_html__( 'WooCommerce %s is active.', 'site-doctor-wc' ), esc_html( defined( 'WC_VERSION' ) ? WC_VERSION : '' ) ); ?></p>
 		<h2><?php esc_html_e( 'Checkout test summary', 'site-doctor-wc' ); ?></h2>
 		<ul>
 			<li><?php esc_html_e( 'Checkout page:', 'site-doctor-wc' ); ?> <a href="<?php echo esc_url( function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url() ); ?>" target="_blank" rel="noopener"><?php echo esc_url( function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '' ); ?></a></li>

@@ -175,6 +175,7 @@ class SDWC_Scan_Engine {
 				$all_issues[] = self::normalize_issue(
 					array(
 						'severity' => 'info',
+						/* translators: %s: value. */
 						'title'    => sprintf( /* translators: %s: scanner label. */ __( 'Scanner “%s” failed to run', 'site-doctor-wc' ), $scanner->get_label() ),
 						'description' => __( 'The scanner stopped with an error. Other scanners still ran. Check the server error log for details.', 'site-doctor-wc' ),
 						'evidence' => get_class( $e ) . ': ' . $e->getMessage(),
@@ -185,6 +186,7 @@ class SDWC_Scan_Engine {
 				$all_issues[] = self::normalize_issue(
 					array(
 						'severity' => 'info',
+						/* translators: %s: value. */
 						'title'    => sprintf( /* translators: %s: scanner label. */ __( 'Scanner “%s” failed to run', 'site-doctor-wc' ), $scanner->get_label() ),
 						'description' => __( 'The scanner stopped with an error. Other scanners still ran.', 'site-doctor-wc' ),
 						'evidence' => get_class( $e ) . ': ' . $e->getMessage(),
@@ -241,7 +243,7 @@ class SDWC_Scan_Engine {
 		global $wpdb;
 		$table = $wpdb->prefix . SDWC_TABLE_ISSUES;
 		// Carry forward statuses of previously seen issues.
-		$previous = $wpdb->get_results( "SELECT issue_id, status FROM {$table} WHERE status IN ('fixed','ignored')", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$previous = $wpdb->get_results( "SELECT issue_id, status FROM {$table} WHERE status IN ('fixed','ignored')", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$status_map = array();
 		foreach ( (array) $previous as $row ) {
 			$status_map[ $row['issue_id'] ] = $row['status'];
@@ -310,12 +312,12 @@ class SDWC_Scan_Engine {
 	 */
 	public function compare_latest_scans() {
 		global $wpdb;
-		$scans = $wpdb->get_results( "SELECT id FROM {$wpdb->prefix}" . SDWC_TABLE_SCANS . " WHERE status='complete' ORDER BY id DESC LIMIT 2", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$scans = $wpdb->get_results( "SELECT id FROM {$wpdb->prefix}" . SDWC_TABLE_SCANS . " WHERE status='complete' ORDER BY id DESC LIMIT 2", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		if ( count( $scans ) < 2 ) {
 			return array( 'new' => array(), 'resolved' => array(), 'recurring' => array() );
 		}
 		$get_ids = function ( $scan_id ) use ( $wpdb ) {
-			return $wpdb->get_col( $wpdb->prepare( "SELECT issue_id FROM {$wpdb->prefix}" . SDWC_TABLE_ISSUES . ' WHERE scan_id = %d', (int) $scan_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			return $wpdb->get_col( $wpdb->prepare( "SELECT issue_id FROM {$wpdb->prefix}" . SDWC_TABLE_ISSUES . ' WHERE scan_id = %d', (int) $scan_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		};
 		$latest   = $get_ids( (int) $scans[0]['id'] );
 		$previous = $get_ids( (int) $scans[1]['id'] );
@@ -333,7 +335,7 @@ class SDWC_Scan_Engine {
 	 */
 	public function latest_scan() {
 		global $wpdb;
-		$row = $wpdb->get_row( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_SCANS . ' ORDER BY id DESC LIMIT 1', ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row = $wpdb->get_row( "SELECT * FROM {$wpdb->prefix}" . SDWC_TABLE_SCANS . ' ORDER BY id DESC LIMIT 1', ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		return $row ? $row : null;
 	}
 }

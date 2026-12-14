@@ -53,24 +53,29 @@ class SDWC_Scanner_Frontend_Js extends SDWC_Scanner_Base {
 				array( 'timeout' => 15, 'sslverify' => false, 'redirection' => 3 )
 			);
 			if ( is_wp_error( $response ) ) {
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'high', sprintf( __( '%s page could not be fetched', 'site-doctor-wc' ), $label ), sprintf( __( 'Loopback fetch failed: %s', 'site-doctor-wc' ), $response->get_error_message() ), array( 'evidence' => $url . ' — ' . $response->get_error_message() ) );
 				continue;
 			}
 			$code = (int) wp_remote_retrieve_response_code( $response );
 			$body = wp_remote_retrieve_body( $response );
 			if ( $code >= 500 ) {
-				$issues[] = $this->issue( 'critical', sprintf( __( '%s page returns HTTP %d', 'site-doctor-wc' ), $label, $code ), __( 'The page fails with a server error.', 'site-doctor-wc' ), array( 'evidence' => $url . ' -> ' . $code, 'fix_key' => 'http_500_502' ) );
+				/* translators: %1$s: value, %2$d: value. */
+				$issues[] = $this->issue( 'critical', sprintf( __( '%1$s page returns HTTP %2$d', 'site-doctor-wc' ), $label, $code ), __( 'The page fails with a server error.', 'site-doctor-wc' ), array( 'evidence' => $url . ' -> ' . $code, 'fix_key' => 'http_500_502' ) );
 			} elseif ( 404 === $code ) {
+				/* translators: %s: page name. */
 				$issues[] = $this->issue( 'high', sprintf( __( '%s page returns 404', 'site-doctor-wc' ), $label ), __( 'The page URL returns “not found”. Check permalinks and that the page exists.', 'site-doctor-wc' ), array( 'evidence' => $url . ' -> 404', 'fix_key' => 'permalink_404s' ) );
 			}
 			// PHP errors leaked into output.
 			if ( false !== stripos( $body, 'Fatal error' ) || false !== stripos( $body, 'Warning:' ) && false !== stripos( $body, 'on line' ) ) {
-				$snippet = substr( strip_tags( $body ), 0, 300 );
+				$snippet = substr( wp_strip_all_tags( $body ), 0, 300 );
+				/* translators: %s: value. */
 				$issues[] = $this->issue( 'critical', sprintf( __( 'PHP error visible in %s page output', 'site-doctor-wc' ), $label ), __( 'A PHP error is printed into the page HTML. Visitors can see it.', 'site-doctor-wc' ), array( 'evidence' => $snippet, 'fix_key' => 'debug_visible' ) );
 			}
 			// Mixed content.
 			if ( is_ssl() || 0 === strpos( $url, 'https://' ) ) {
 				if ( preg_match( '/src=["\']http:\/\//i', $body ) || preg_match( '/href=["\']http:\/\//i', $body ) ) {
+					/* translators: %s: value. */
 					$issues[] = $this->issue( 'medium', sprintf( __( 'Mixed content on %s page', 'site-doctor-wc' ), $label ), __( 'The HTTPS page loads some assets over http://.', 'site-doctor-wc' ), array( 'evidence' => $url, 'fix_key' => 'mixed_content' ) );
 					break;
 				}
@@ -89,6 +94,7 @@ class SDWC_Scanner_Frontend_Js extends SDWC_Scanner_Base {
 					$asset_url = 0 === strpos( $asset, 'http' ) ? $asset : home_url( $asset );
 					$head      = wp_remote_head( $asset_url, array( 'timeout' => 5, 'sslverify' => false ) );
 					if ( ! is_wp_error( $head ) && 404 === (int) wp_remote_retrieve_response_code( $head ) ) {
+						/* translators: %s: value. */
 						$issues[] = $this->issue( 'low', sprintf( __( 'Missing asset (404): %s', 'site-doctor-wc' ), basename( $asset ) ), __( 'A page references an asset that returns 404.', 'site-doctor-wc' ), array( 'evidence' => $asset_url . ' -> 404' ) );
 					}
 				}

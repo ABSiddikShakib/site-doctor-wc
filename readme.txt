@@ -4,7 +4,7 @@ Tags: woocommerce, diagnostics, debugging, security, performance, error log
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,18 +66,20 @@ In two custom tables, `{prefix}sdwc_issues` and `{prefix}sdwc_scans`. They are r
 
 == Changelog ==
 
+= 1.1.0 =
+* Scheduled email digest: health score, per-severity counts, new/resolved/recurring issues and top issues by email after scheduled scans (critical-only, every scan, or on-change modes; evidence never included). Test-digest button and last-digest status in Settings. Fixed scan rescheduling when the schedule setting changes.
+
 = 1.0.0 =
 * Initial release: 14 scanner modules, 50+ fix-library entries, dashboard/issues/Woo/logs/history/settings/export screens, one-click fixes with restore points and Undo, WP-CLI commands, REST endpoints, HPOS + Blocks compatibility, multisite network view.
 
 == Roadmap ==
 
-= 1.1 =
-* Scheduled scan email digests with a per-severity summary.
+= Next =
 * Vulnerability database lookup (opt-in) for installed plugin versions.
 * Conflict safe-mode test: one-click session-only bisection from the Issues screen.
 * More one-click fixes (clear transients for all sites on multisite, regenerate image sizes).
 
-= 1.2 =
+= Later =
 * Staging-aware "before/after" scan comparison with a shareable link.
 * Slack/email webhook notifications for critical issues.
 * Import/export of ignore rules and settings between sites.
@@ -85,4 +87,4 @@ In two custom tables, `{prefix}sdwc_issues` and `{prefix}sdwc_scans`. They are r
 
 == Privacy ==
 
-WPSite Doctor stores scan results (issue titles, evidence, file paths, line numbers) in your own database and sends nothing to any third party by default. Evidence is masked before display (database passwords, salts, API keys, customer emails and card numbers are replaced with `***`). The optional AI assistant, when you enable it and paste a key, sends only sanitised issue titles and evidence to OpenAI or Anthropic, and only when you click "AI suggestion" for a specific issue. The API key is stored encrypted with your site salt and is never logged. See the readme privacy section and Settings > AI assistant for details.
+WPSite Doctor stores scan results (issue titles, evidence, file paths, line numbers) in your own database and sends nothing to any third party by default. The optional scheduled email digest is sent only to the recipient you configure in Settings and never includes issue evidence. Evidence is masked before display (database passwords, salts, API keys, customer emails and card numbers are replaced with `***`). The optional AI assistant, when you enable it and paste a key, sends only sanitised issue titles and evidence to OpenAI or Anthropic, and only when you click "AI suggestion" for a specific issue. The API key is stored encrypted with your site salt and is never logged. See the readme privacy section and Settings > AI assistant for details.

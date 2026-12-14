@@ -1,13 +1,15 @@
 # Roadmap
 
-## 1.1 — Scan depth & automation
-- Scheduled scan email digests with a per-severity summary.
+## Shipped in 1.1.0
+- Scheduled scan email digests with a per-severity summary (critical-only / every scan / on-change modes, test digest, last-digest status).
+
+## Next — Scan depth & automation
 - Opt-in vulnerability database lookup for installed plugin/theme versions.
-- Conflict safe-mode test: one-click, session-only plugin bisection from the Issues screen (the current release reports evidence and documents the test; 1.1 wires the loopback bisection into the UI).
+- Conflict safe-mode test: one-click, session-only plugin bisection from the Issues screen (the current release reports evidence and documents the test; a future release wires the loopback bisection into the UI).
 - More one-click fixes: regenerate image sizes, clear all transients network-wide on multisite.
 - Fix-library growth to 80+ entries, driven by the most common scan findings.
 
-## 1.2 — Teams & reporting
+## Later — Teams & reporting
 - Staging-aware before/after scan comparison with a shareable link.
 - Slack / webhook notifications for critical issues.
 - Import/export of ignore rules and settings between sites.

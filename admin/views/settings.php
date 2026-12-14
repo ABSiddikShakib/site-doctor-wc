@@ -34,11 +34,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Email alerts', 'site-doctor-wc' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Email digest', 'site-doctor-wc' ); ?></th>
 				<td>
-					<label><input type="checkbox" name="sdwc_settings[email_alerts]" value="1" <?php checked( ! empty( $settings['email_alerts'] ) ); ?>> <?php esc_html_e( 'Email me when a scheduled scan finds critical issues', 'site-doctor-wc' ); ?></label><br>
-					<label for="sdwc-alert-email"><?php esc_html_e( 'Alert email', 'site-doctor-wc' ); ?></label>
+					<label><input type="checkbox" name="sdwc_settings[email_alerts]" value="1" <?php checked( ! empty( $settings['email_alerts'] ) ); ?>> <?php esc_html_e( 'Email me a digest after scheduled scans', 'site-doctor-wc' ); ?></label><br>
+					<label for="sdwc-digest-mode"><?php esc_html_e( 'Send digest', 'site-doctor-wc' ); ?></label>
+					<select id="sdwc-digest-mode" name="sdwc_settings[digest_mode]">
+						<option value="critical" <?php selected( isset( $settings['digest_mode'] ) ? $settings['digest_mode'] : 'critical', 'critical' ); ?>><?php esc_html_e( 'Only when critical issues are found', 'site-doctor-wc' ); ?></option>
+						<option value="always" <?php selected( isset( $settings['digest_mode'] ) ? $settings['digest_mode'] : 'critical', 'always' ); ?>><?php esc_html_e( 'After every scheduled scan', 'site-doctor-wc' ); ?></option>
+						<option value="changes" <?php selected( isset( $settings['digest_mode'] ) ? $settings['digest_mode'] : 'critical', 'changes' ); ?>><?php esc_html_e( 'Only when issues change (new or resolved)', 'site-doctor-wc' ); ?></option>
+					</select><br>
+					<label for="sdwc-alert-email"><?php esc_html_e( 'Digest email', 'site-doctor-wc' ); ?></label>
 					<input type="email" id="sdwc-alert-email" name="sdwc_settings[alert_email]" value="<?php echo esc_attr( $settings['alert_email'] ); ?>" class="regular-text">
+					<p class="description"><?php esc_html_e( 'The digest includes the health score, issue counts by severity, new/resolved/recurring issues and the top issues. Issue evidence is never included. Leave the email blank to use the site admin email. A scan schedule (daily or weekly) must be set above.', 'site-doctor-wc' ); ?></p>
+					<button type="button" class="button" id="sdwc-send-test-digest"><?php esc_html_e( 'Send test digest', 'site-doctor-wc' ); ?></button>
+					<span id="sdwc-test-digest-result" role="status"></span>
+					<?php if ( ! empty( $last_digest['at'] ) ) : ?>
+						<p class="description">
+							<?php
+							printf(
+								/* translators: 1: date/time, 2: status (sent/failed/skipped), 3: test marker. */
+								esc_html__( 'Last digest: %1$s — %2$s%3$s', 'site-doctor-wc' ),
+								esc_html( $last_digest['at'] ),
+								esc_html( isset( $last_digest['status'] ) ? $last_digest['status'] : '' ),
+								! empty( $last_digest['is_test'] ) ? esc_html__( ' (test)', 'site-doctor-wc' ) : ''
+							);
+							?>
+						</p>
+					<?php endif; ?>
 				</td>
 			</tr>
 			<tr>

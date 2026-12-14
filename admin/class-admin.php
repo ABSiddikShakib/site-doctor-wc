@@ -120,8 +120,11 @@ class SDWC_Admin {
 		if ( isset( $input['enabled_modules'] ) && is_array( $input['enabled_modules'] ) ) {
 			$output['enabled_modules'] = array_map( 'sanitize_key', $input['enabled_modules'] );
 		}
-		$output['schedule']               = isset( $input['schedule'] ) ? sanitize_key( $input['schedule'] ) : 'off';
+		$schedule                         = isset( $input['schedule'] ) ? sanitize_key( $input['schedule'] ) : 'off';
+		$output['schedule']               = in_array( $schedule, array( 'off', 'daily', 'weekly' ), true ) ? $schedule : 'off';
 		$output['email_alerts']           = ! empty( $input['email_alerts'] );
+		$digest_mode                      = isset( $input['digest_mode'] ) ? sanitize_key( $input['digest_mode'] ) : 'critical';
+		$output['digest_mode']            = in_array( $digest_mode, SDWC_Email_Digest::modes(), true ) ? $digest_mode : 'critical';
 		$output['alert_email']            = isset( $input['alert_email'] ) ? sanitize_email( $input['alert_email'] ) : '';
 		$output['ai_enabled']             = ! empty( $input['ai_enabled'] );
 		$output['ai_provider']            = isset( $input['ai_provider'] ) ? sanitize_key( $input['ai_provider'] ) : 'openai';
@@ -303,6 +306,7 @@ class SDWC_Admin {
 		$settings = sdwc_get_settings();
 		$modules  = SDWC_Scan_Engine::instance()->get_scanners();
 		$fix_log  = get_option( 'sdwc_fix_log', array() );
+		$last_digest = get_option( 'sdwc_last_digest', array() );
 		include SDWC_PLUGIN_DIR . 'admin/views/settings.php';
 	}
 }

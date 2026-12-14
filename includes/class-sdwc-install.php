@@ -101,6 +101,10 @@ class SDWC_Install {
 		delete_option( 'sdwc_settings' );
 		delete_option( 'sdwc_db_version' );
 		delete_option( 'sdwc_last_scan' );
+		delete_option( 'sdwc_last_digest' );
+		delete_option( 'sdwc_fix_log' );
+		delete_option( 'sdwc_js_errors' );
 		delete_transient( 'sdwc_scan_progress' );
+		wp_clear_scheduled_hook( 'sdwc_scheduled_scan' );
 	}
 }

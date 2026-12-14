@@ -2,7 +2,7 @@
 
 A WordPress & WooCommerce bug scanner that finds errors, conflicts, security risks and performance issues — and gives plain-language, step-by-step fixes for each one.
 
-**Version:** 1.0.0 · **License:** GPLv2 or later · **Requires:** WordPress 6.2+, PHP 7.4+ (WooCommerce 8.0+ if WooCommerce is used)
+**Version:** 1.1.0 · **License:** GPLv2 or later · **Requires:** WordPress 6.2+, PHP 7.4+ (WooCommerce 8.0+ if WooCommerce is used)
 
 A scan is read-only. Nothing on your site changes unless you click an explicit one-click fix.
 
@@ -25,6 +25,7 @@ Safe one-click fixes — delete expired transients, flush permalinks, clear WooC
 - Admin-bar critical issue count
 - Export: client-ready HTML report (printable to PDF) plus JSON
 - Scan history: new / resolved / recurring issues
+- Scheduled scans (daily/weekly) with an email digest: health score, per-severity counts, new/resolved/recurring and top issues — critical-only, every scan, or on-change; evidence is never emailed
 - WP-CLI: `wp sdwc scan`, `wp sdwc issues list`, `wp sdwc fix <issue-id>`
 - REST: `site-doctor-wc/v1/scan`, `/issues`, `/health` (`manage_options` only)
 - HPOS + cart/checkout Blocks compatibility declared

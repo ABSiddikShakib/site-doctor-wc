@@ -23,6 +23,9 @@ function sdwc_default_settings() {
 		),
 		'schedule'          => 'off',
 		'email_alerts'      => false,
+		// critical = only when critical issues are found (pre-1.1 behaviour);
+		// always = after every scheduled scan; changes = when issues change.
+		'digest_mode'       => 'critical',
 		'alert_email'       => get_option( 'admin_email', '' ),
 		'log_paths'         => array(),
 		'ignore_rules'      => array(),

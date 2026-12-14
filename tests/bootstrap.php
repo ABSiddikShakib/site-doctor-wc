@@ -37,7 +37,7 @@ if ( ! defined( 'SDWC_PLUGIN_DIR' ) ) {
 	define( 'SDWC_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
 }
 if ( ! defined( 'SDWC_VERSION' ) ) {
-	define( 'SDWC_VERSION', '1.0.0' );
+	define( 'SDWC_VERSION', '1.1.0' );
 }
 if ( ! defined( 'SDWC_DB_VERSION' ) ) {
 	define( 'SDWC_DB_VERSION', '1.0.0' );

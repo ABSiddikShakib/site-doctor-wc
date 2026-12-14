@@ -3,7 +3,7 @@
  * Plugin Name:       WPSite Doctor
  * Plugin URI:        https://github.com/ABSiddikShakib/site-doctor-wc
  * Description:       Scans a WordPress + WooCommerce site for bugs, errors, conflicts, security risks and performance problems — and gives clear, step-by-step fixes for each one.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            ABSiddikShakib
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SDWC_VERSION', '1.0.0' );
+define( 'SDWC_VERSION', '1.1.0' );
 define( 'SDWC_PLUGIN_FILE', __FILE__ );
 define( 'SDWC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SDWC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -121,21 +121,32 @@ function sdwc_init() {
 add_action( 'plugins_loaded', 'sdwc_init', 20 );
 
 /**
- * Scheduled scan hook.
+ * Scheduled scan hook. Keeps the cron event in sync with the schedule
+ * setting, including when the setting changes or is turned off.
  */
 function sdwc_maybe_schedule() {
-	$settings = sdwc_get_settings();
-	if ( ! empty( $settings['schedule'] ) && 'off' !== $settings['schedule'] ) {
-		if ( ! wp_next_scheduled( 'sdwc_scheduled_scan' ) ) {
-			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily' === $settings['schedule'] ? 'daily' : 'weekly', 'sdwc_scheduled_scan' );
+	$settings   = sdwc_get_settings();
+	$schedule   = isset( $settings['schedule'] ) ? (string) $settings['schedule'] : 'off';
+	$recurrence = in_array( $schedule, array( 'daily', 'weekly' ), true ) ? $schedule : '';
+	$event      = wp_get_scheduled_event( 'sdwc_scheduled_scan' );
+	if ( '' === $recurrence ) {
+		if ( $event ) {
+			wp_clear_scheduled_hook( 'sdwc_scheduled_scan' );
 		}
+		return;
+	}
+	if ( ! $event || $event->schedule !== $recurrence ) {
+		wp_clear_scheduled_hook( 'sdwc_scheduled_scan' );
+		wp_schedule_event( time() + HOUR_IN_SECONDS, $recurrence, 'sdwc_scheduled_scan' );
 	}
 }
 add_action( 'init', 'sdwc_maybe_schedule' );
+add_action( 'update_option_sdwc_settings', 'sdwc_maybe_schedule' );
+add_action( 'add_option_sdwc_settings', 'sdwc_maybe_schedule' );
 add_action( 'sdwc_scheduled_scan', 'sdwc_run_scheduled_scan' );
 
 /**
- * Run a scheduled scan and email on critical issues.
+ * Run a scheduled scan and email the digest if settings allow it.
  */
 function sdwc_run_scheduled_scan() {
 	$engine = SDWC_Scan_Engine::instance();
@@ -143,16 +154,5 @@ function sdwc_run_scheduled_scan() {
 	if ( ! $scan ) {
 		return;
 	}
-	$settings = sdwc_get_settings();
-	if ( ! empty( $settings['email_alerts'] ) && ! empty( $settings['alert_email'] ) && $scan['critical_count'] > 0 ) {
-		/* translators: %d: number of critical issues. */
-		$subject = sprintf( __( 'WPSite Doctor: %d critical issue(s) found', 'site-doctor-wc' ), (int) $scan['critical_count'] );
-		$body    = sprintf(
-			/* translators: 1: count, 2: admin URL. */
-			__( "WPSite Doctor found %1\$d critical issue(s) on your site.\n\nReview them here: %2\$s", 'site-doctor-wc' ),
-			(int) $scan['critical_count'],
-			admin_url( 'admin.php?page=site-doctor-wc' )
-		);
-		wp_mail( sanitize_email( $settings['alert_email'] ), $subject, $body );
-	}
+	SDWC_Email_Digest::maybe_send( $scan );
 }

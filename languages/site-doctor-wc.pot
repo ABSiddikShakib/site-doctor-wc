@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSite Doctor 1.0.0\n"
+"Project-Id-Version: WPSite Doctor 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ABSiddikShakib/site-doctor-wc/issues\n"
 "POT-Creation-Date: 2026-12-11 05:00+0000\n"
 "PO-Revision-Date: 2026-12-11 05:00+0000\n"
@@ -16,9 +16,6 @@ msgstr ""
 "X-Generator: WPSite Doctor\n"
 "X-Domain: site-doctor-wc\n"
 
-#: site-doctor-wc.php
-msgid "WPSite Doctor: %d critical issue(s) found"
-msgstr ""
 
 msgid "Run full scan"
 msgstr ""
@@ -129,4 +126,29 @@ msgid "Code Scanner"
 msgstr ""
 
 msgid "Conflict Detection"
+msgstr ""
+
+#: includes/class-sdwc-email-digest.php
+msgid "Email digest"
+msgstr ""
+
+msgid "Email me a digest after scheduled scans"
+msgstr ""
+
+msgid "Only when critical issues are found"
+msgstr ""
+
+msgid "After every scheduled scan"
+msgstr ""
+
+msgid "Only when issues change (new or resolved)"
+msgstr ""
+
+msgid "Send test digest"
+msgstr ""
+
+msgid "Health score: %d/100"
+msgstr ""
+
+msgid "Issues by severity:"
 msgstr ""

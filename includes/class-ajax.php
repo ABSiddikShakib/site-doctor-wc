@@ -28,6 +28,7 @@ class SDWC_Ajax {
 		add_action( 'wp_ajax_sdwc_apply_fix', array( $this, 'apply_fix' ) );
 		add_action( 'wp_ajax_sdwc_undo_fix', array( $this, 'undo_fix' ) );
 		add_action( 'wp_ajax_sdwc_test_email', array( $this, 'test_email' ) );
+		add_action( 'wp_ajax_sdwc_send_test_digest', array( $this, 'send_test_digest' ) );
 		add_action( 'wp_ajax_sdwc_clear_log', array( $this, 'clear_log' ) );
 		add_action( 'wp_ajax_sdwc_ai_suggest', array( $this, 'ai_suggest' ) );
 		add_action( 'wp_ajax_sdwc_js_error', array( $this, 'js_error' ) );
@@ -123,6 +124,17 @@ class SDWC_Ajax {
 			wp_send_json_success( array( 'message' => sprintf( __( 'Test email sent to %s.', 'site-doctor-wc' ), $to ) ) );
 		}
 		wp_send_json_error( array( 'message' => __( 'wp_mail() failed. Configure an SMTP plugin.', 'site-doctor-wc' ) ), 500 );
+	}
+
+	public function send_test_digest() {
+		if ( ! $this->can() ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'site-doctor-wc' ) ), 403 );
+		}
+		$result = SDWC_Email_Digest::send_test();
+		if ( $result['success'] ) {
+			wp_send_json_success( array( 'message' => $result['message'] ) );
+		}
+		wp_send_json_error( array( 'message' => $result['message'] ), 500 );
 	}
 
 	public function clear_log() {

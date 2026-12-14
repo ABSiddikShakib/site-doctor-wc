@@ -102,6 +102,20 @@
 		});
 	});
 
+	// Test digest.
+	$('#sdwc-send-test-digest').on('click', function () {
+		var $btn = $(this), $out = $('#sdwc-test-digest-result');
+		$btn.prop('disabled', true);
+		$out.text('Sending…');
+		post('sdwc_send_test_digest').done(function (r) {
+			$out.text(r.success ? r.data.message : (r.data && r.data.message ? r.data.message : 'Failed.'));
+			$btn.prop('disabled', false);
+		}).fail(function () {
+			$out.text('Digest request failed.');
+			$btn.prop('disabled', false);
+		});
+	});
+
 	// Clear log.
 	$('#sdwc-clear-log').on('click', function () {
 		if (!window.confirm(sdwcData.i18n.confirmClearLog)) { return; }

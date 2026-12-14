@@ -1,0 +1,132 @@
+# Copyright (C) 2026 ABSiddikShakib
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPSite Doctor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ABSiddikShakib/site-doctor-wc/issues\n"
+"POT-Creation-Date: 2026-12-11 05:00+0000\n"
+"PO-Revision-Date: 2026-12-11 05:00+0000\n"
+"Last-Translator: ABSiddikShakib\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WPSite Doctor\n"
+"X-Domain: site-doctor-wc\n"
+
+#: site-doctor-wc.php
+msgid "WPSite Doctor: %d critical issue(s) found"
+msgstr ""
+
+msgid "Run full scan"
+msgstr ""
+
+msgid "Site Doctor"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Issues"
+msgstr ""
+
+msgid "WooCommerce"
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "Scan History"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Health score"
+msgstr ""
+
+msgid "No scan has run yet. Run your first scan below."
+msgstr ""
+
+msgid "PHP memory limit exhausted"
+msgstr ""
+
+msgid "White screen of death (blank page)"
+msgstr ""
+
+msgid "Checkout page not loading"
+msgstr ""
+
+msgid "No payment gateway enabled"
+msgstr ""
+
+msgid "Order emails not sent"
+msgstr ""
+
+msgid "Apply fix"
+msgstr ""
+
+msgid "Mark as fixed"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Re-check"
+msgstr ""
+
+msgid "AI suggestion"
+msgstr ""
+
+msgid "AI-generated, review before applying"
+msgstr ""
+
+msgid "Permission denied."
+msgstr ""
+
+msgid "Environment"
+msgstr ""
+
+msgid "Error Logs"
+msgstr ""
+
+msgid "Plugins & Themes"
+msgstr ""
+
+msgid "Database"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "REST API & Cron"
+msgstr ""
+
+msgid "Frontend & JS"
+msgstr ""
+
+msgid "WooCommerce Core"
+msgstr ""
+
+msgid "WooCommerce Checkout"
+msgstr ""
+
+msgid "WooCommerce Data"
+msgstr ""
+
+msgid "Emails & SMTP"
+msgstr ""
+
+msgid "Code Scanner"
+msgstr ""
+
+msgid "Conflict Detection"
+msgstr ""

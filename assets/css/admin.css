@@ -1,0 +1,22 @@
+/* WPSite Doctor admin styles. Severity is never conveyed by color alone:
+   each badge also carries a text label. */
+.sdwc-wrap { max-width: 1100px; }
+.sdwc-score-card { background: #fff; border: 1px solid #dcdcde; padding: 20px; margin: 16px 0; }
+.sdwc-score { font-size: 48px; font-weight: 700; line-height: 1; }
+.sdwc-score span { font-size: 20px; color: #50575e; }
+.sdwc-counts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.sdwc-sev { display: inline-block; padding: 2px 8px; border-radius: 3px; font-weight: 600; font-size: 12px; border: 1px solid; }
+.sdwc-sev-critical { background: #fbeaea; border-color: #d63638; color: #8b0000; }
+.sdwc-sev-high { background: #fef3e2; border-color: #dba617; color: #7a4a00; }
+.sdwc-sev-medium { background: #fff8e5; border-color: #dba617; color: #5c4a00; }
+.sdwc-sev-low { background: #eef6fd; border-color: #2271b1; color: #0a4b78; }
+.sdwc-sev-info { background: #f0f0f1; border-color: #8c8f94; color: #3c434a; }
+.sdwc-progress { border: 1px solid #dcdcde; background: #fff; padding: 8px; margin: 12px 0; position: relative; }
+.sdwc-progress-bar { height: 18px; background: #2271b1; transition: width .3s; }
+.sdwc-progress span { display: block; margin-top: 6px; }
+.sdwc-evidence, .sdwc-log { background: #f6f7f7; border: 1px solid #dcdcde; padding: 12px; overflow: auto; max-height: 400px; white-space: pre-wrap; word-break: break-word; }
+.sdwc-detail td { background: #fbfbfc; }
+.sdwc-filters { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.sdwc-filters label { font-weight: 600; }
+#wpadminbar .sdwc-critical a { color: #ff8a8a !important; font-weight: 700; }
+.sdwc-actions .button { margin-right: 6px; margin-bottom: 6px; }
